@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - TS Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE</h1>
+            </div>
+            
+            <nav class="nav">
+                <a href="/" class="nav-link">الرئيسية</a>
+                <a href="/products.html" class="nav-link">المنتجات</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="cartBtn" class="cart-btn active" onclick="goToCart()">
+                    🛒 السلة <span id="cartCount">0</span>
+                </button>
+                <button id="userBtn" class="user-btn" onclick="toggleUserMenu()">👤</button>
+            </div>
+        </div>
+
+        <div id="userMenu" class="user-menu hidden">
+            <div id="loginLinks">
+                <a href="/login.html" class="menu-item">تسجيل الدخول</a>
+                <a href="/register.html" class="menu-item">إنشاء حساب</a>
+            </div>
+            <div id="userLinks" class="hidden">
+                <span id="userName" class="menu-user-name"></span>
+                <a href="/account.html" class="menu-item">حسابي</a>
+                <a href="/my-orders.html" class="menu-item">طلباتي</a>
+                <button onclick="logout()" class="menu-item btn-logout">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Content -->
+    <div class="container cart-container">
+        <h1>سلة التسوق</h1>
+
+        <div class="cart-content">
+            <div class="cart-items-section">
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items loaded here -->
+                </div>
+                <div id="emptyCart" class="empty-cart hidden">
+                    <p>🛍️ سلتك فارغة</p>
+                    <a href="/products.html" class="btn btn-primary">تسوق الآن</a>
+                </div>
+            </div>
+
+            <aside class="cart-summary">
+                <h2>ملخص الطلب</h2>
+                
+                <div class="summary-item">
+                    <span>عدد المنتجات:</span>
+                    <span id="itemsCount">0</span>
+                </div>
+                
+                <div class="summary-item">
+                    <span>السعر الأساسي:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+
+                <div class="summary-item">
+                    <span>الشحن:</span>
+                    <span id="shipping">مجاني</span>
+                </div>
+
+                <div class="coupon-section">
+                    <input type="text" id="couponCode" placeholder="كود الخصم">
+                    <button onclick="applyCoupon()" class="btn btn-secondary">تطبيق</button>
+                </div>
+
+                <div class="summary-item" id="discountSection" style="display: none;">
+                    <span>الخصم:</span>
+                    <span id="discount">-$0.00</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-item total">
+                    <span>الإجمالي:</span>
+                    <span id="total">$0.00</span>
+                </div>
+
+                <a href="/checkout.html" class="btn btn-primary btn-block">متابعة الدفع</a>
+                <a href="/products.html" class="btn btn-secondary btn-block">متابعة التسوق</a>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المتجر</h3>
+                    <p>TS Store متخصص في بيع أفضل منتجات الألعاب والاكسسوارات بأسعار تنافسية جداً.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TS Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

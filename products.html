@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المنتجات - TS Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE</h1>
+            </div>
+            
+            <nav class="nav">
+                <a href="/" class="nav-link">الرئيسية</a>
+                <a href="/products.html" class="nav-link active">المنتجات</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
+                    <button onclick="filterProducts()">🔍</button>
+                </div>
+                <button id="cartBtn" class="cart-btn" onclick="goToCart()">
+                    🛒 السلة <span id="cartCount">0</span>
+                </button>
+                <button id="userBtn" class="user-btn" onclick="toggleUserMenu()">👤</button>
+            </div>
+        </div>
+
+        <div id="userMenu" class="user-menu hidden">
+            <div id="loginLinks">
+                <a href="/login.html" class="menu-item">تسجيل الدخول</a>
+                <a href="/register.html" class="menu-item">إنشاء حساب</a>
+            </div>
+            <div id="userLinks" class="hidden">
+                <span id="userName" class="menu-user-name"></span>
+                <a href="/account.html" class="menu-item">حسابي</a>
+                <a href="/my-orders.html" class="menu-item">طلباتي</a>
+                <a id="adminLink" href="/admin.html" class="menu-item hidden">لوحة التحكم</a>
+                <button onclick="logout()" class="menu-item btn-logout">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>جميع المنتجات</h1>
+            <p>اختر من بين مجموعة كبيرة من أفضل منتجات الألعاب</p>
+        </div>
+    </section>
+
+    <!-- Filters and Products -->
+    <div class="products-container">
+        <aside class="filters-sidebar">
+            <h2>التصفية</h2>
+            
+            <div class="filter-group">
+                <h3>الفئة</h3>
+                <label><input type="checkbox" value="peripherals" onchange="filterProducts()"> الفئران والوسائط</label>
+                <label><input type="checkbox" value="keyboards" onchange="filterProducts()"> لوحات المفاتيح</label>
+                <label><input type="checkbox" value="audio" onchange="filterProducts()"> السماعات</label>
+                <label><input type="checkbox" value="displays" onchange="filterProducts()"> الشاشات</label>
+            </div>
+
+            <div class="filter-group">
+                <h3>السعر</h3>
+                <input type="range" min="0" max="500" value="500" id="priceRange" onchange="filterProducts()">
+                <p>السعر: <span id="priceDisplay">$500</span></p>
+            </div>
+
+            <button class="btn btn-primary" onclick="resetFilters()">حذف التصفية</button>
+        </aside>
+
+        <main class="products-main">
+            <div class="products-toolbar">
+                <select id="sortBy" onchange="sortProducts()">
+                    <option value="newest">الأحدث</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                    <option value="name">اسم المنتج</option>
+                </select>
+            </div>
+
+            <div id="productsList" class="products-grid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+
+            <div id="noProducts" class="no-products hidden">
+                <p>لم يتم العثور على منتجات</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المتجر</h3>
+                    <p>TS Store متخصص في بيع أفضل منتجات الألعاب والاكسسوارات بأسعار تنافسية جداً.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="/">الرئيسية</a></li>
+                        <li><a href="/products.html">المنتجات</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TS Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

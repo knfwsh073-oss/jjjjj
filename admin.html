@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - TS Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE - ADMIN</h1>
+            </div>
+            <button onclick="adminLogout()" class="btn btn-secondary">تسجيل خروج</button>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-nav">
+                <button class="admin-nav-item active" onclick="showTab('dashboard')">📊 لوحة التحكم</button>
+                <button class="admin-nav-item" onclick="showTab('products')">📦 المنتجات</button>
+                <button class="admin-nav-item" onclick="showTab('orders')">🛒 الطلبات</button>
+                <button class="admin-nav-item" onclick="showTab('users')">👥 المستخدمين</button>
+                <button class="admin-nav-item" onclick="showTab('payments')">💳 طرق الدفع</button>
+                <button class="admin-nav-item" onclick="showTab('coupon')">🎟️ أكواد الخصم</button>
+                <button class="admin-nav-item" onclick="showTab('staff')">💼 الموظفين</button>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="admin-tab active">
+                <h2>لوحة التحكم</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <h3>المنتجات</h3>
+                        <p class="stat-number" id="productCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <h3>المستخدمين</h3>
+                        <p class="stat-number" id="userCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🛒</div>
+                        <h3>الطلبات</h3>
+                        <p class="stat-number" id="orderCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💵</div>
+                        <h3>إجمالي المبيعات</h3>
+                        <p class="stat-number" id="totalSales">$0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Tab -->
+            <section id="products" class="admin-tab">
+                <h2>إدارة المنتجات</h2>
+                
+                <button class="btn btn-primary" onclick="showAddProductForm()">➕ إضافة منتج جديد</button>
+
+                <div id="addProductForm" class="form-container hidden">
+                    <h3>إضافة منتج جديد</h3>
+                    <form onsubmit="addProduct(event)">
+                        <div class="form-group">
+                            <label>اسم المنتج:</label>
+                            <input type="text" id="newProductName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الوصف:</label>
+                            <textarea id="newProductDesc"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر:</label>
+                            <input type="number" id="newProductPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الفئة:</label>
+                            <input type="text" id="newProductCategory">
+                        </div>
+                        <div class="form-group">
+                            <label>رابط الصورة:</label>
+                            <input type="url" id="newProductImage">
+                        </div>
+                        <div class="form-group">
+                            <label>المخزون:</label>
+                            <input type="number" id="newProductStock" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">حفظ</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddProductForm()">إلغاء</button>
+                    </form>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>الاسم</th>
+                            <th>السعر</th>
+                            <th>المخزون</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Orders Tab -->
+            <section id="orders" class="admin-tab">
+                <h2>الطلبات</h2>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>رقم الطلب</th>
+                            <th>العميل</th>
+                            <th>الإجمالي</th>
+                            <th>الحالة</th>
+                            <th>التاريخ</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Users Tab -->
+            <section id="users" class="admin-tab">
+                <h2>المستخدمين</h2>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>البريد الإلكتروني</th>
+                            <th>تاريخ التسجيل</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Payments Tab -->
+            <section id="payments" class="admin-tab">
+                <h2>طرق الدفع</h2>
+
+                <button class="btn btn-primary" onclick="showAddPaymentForm()">➕ إضافة طريقة دفع</button>
+
+                <div id="addPaymentForm" class="form-container hidden">
+                    <h3>إضافة طريقة دفع جديدة</h3>
+                    <form onsubmit="addPayment(event)">
+                        <div class="form-group">
+                            <label>النوع:</label>
+                            <input type="text" id="paymentType" placeholder="bank_transfer, cash, etc." required>
+                        </div>
+                        <div class="form-group">
+                            <label>الاسم:</label>
+                            <input type="text" id="paymentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>التفاصيل:</label>
+                            <textarea id="paymentDetails"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">حفظ</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddPaymentForm()">إلغاء</button>
+                    </form>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>النوع</th>
+                            <th>الاسم</th>
+                            <th>الحالة</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentsTableBody">
+                        <!-- Loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Coupon Tab -->
+            <section id="coupon" class="admin-tab">
+                <h2>أكواد الخصم</h2>
+
+                <button class="btn btn-primary" onclick="showAddCouponForm()">➕ إضافة كود خصم</button>
+
+                <div id="addCouponForm" class="form-container hidden">
+                    <h3>إضافة كود خصم جديد</h3>
+                    <form onsubmit="addCoupon(event)">
+                        <div class="form-group">
+                            <label>الكود:</label>
+                            <input type="text" id="couponCode" placeholder="WELCOME10" required>
+                        </div>
+                        <div class="form-group">
+                            <label>نسبة الخصم (%):</label>
+                            <input type="number" id="couponValue" min="1" max="100" required>
+                        </div>
+                        <button type="submit" class="btn btn-success">حفظ</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddCouponForm()">إلغاء</button>
+                    </form>
+                </div>
+
+                <div id="couponsContainer" class="coupons-list">
+                    <!-- Loaded by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Staff Tab -->
+            <section id="staff" class="admin-tab">
+                <h2>الموظفين</h2>
+
+                <button class="btn btn-primary" onclick="showAddStaffForm()">➕ إضافة موظف</button>
+
+                <div id="addStaffForm" class="form-container hidden">
+                    <h3>إضافة موظف جديد</h3>
+                    <form onsubmit="addStaff(event)">
+                        <div class="form-group">
+                            <label>البريد الإلكتروني:</label>
+                            <input type="email" id="staffEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>كلمة المرور:</label>
+                            <input type="password" id="staffPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label>الصلاحيات:</label>
+                            <label><input type="checkbox" name="perms" value="manage_products"> إدارة المنتجات</label>
+                            <label><input type="checkbox" name="perms" value="manage_orders"> إدارة الطلبات</label>
+                            <label><input type="checkbox" name="perms" value="manage_users"> إدارة المستخدمين</label>
+                        </div>
+                        <button type="submit" class="btn btn-success">حفظ</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideAddStaffForm()">إلغاء</button>
+                    </form>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>البريد الإلكتروني</th>
+                            <th>الصلاحيات</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffTableBody">
+                        <!-- Loaded by JavaScript -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

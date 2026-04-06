@@ -1,0 +1,131 @@
+/* ===== Orders Page Styles ===== */
+
+.orders-container {
+    padding: 40px 0;
+    min-height: calc(100vh - 200px);
+}
+
+.orders-container h1 {
+    color: #ff0000;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.order-card:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.order-id {
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.order-date {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.order-status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #0a0a0a;
+    color: #fff;
+}
+
+.status-pending {
+    background: #aa5500;
+}
+
+.status-completed {
+    background: #00aa00;
+}
+
+.status-cancelled {
+    background: #aa0000;
+}
+
+.order-items {
+    margin-bottom: 15px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #333;
+}
+
+.order-total {
+    font-size: 18px;
+    font-weight: bold;
+    color: #ff0000;
+}
+
+.no-orders {
+    text-align: center;
+    padding: 60px 20px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #aaa;
+}
+
+.no-orders.hidden {
+    display: none;
+}
+
+.no-orders p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .order-header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .order-footer {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}

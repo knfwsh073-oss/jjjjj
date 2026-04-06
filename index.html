@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS Store - متجر الألعاب والاكسسوارات</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE</h1>
+            </div>
+            
+            <nav class="nav">
+                <a href="/" class="nav-link active">الرئيسية</a>
+                <a href="/products.html" class="nav-link">المنتجات</a>
+                <a href="/"><span class="nav-link">من نحن</span></a>
+                <a href="/"><span class="nav-link">التواصل</span></a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                    <button onclick="searchProducts()">🔍</button>
+                </div>
+                <button id="cartBtn" class="cart-btn" onclick="goToCart()">
+                    🛒 السلة <span id="cartCount">0</span>
+                </button>
+                <button id="userBtn" class="user-btn" onclick="toggleUserMenu()">👤</button>
+            </div>
+        </div>
+
+        <!-- User Menu -->
+        <div id="userMenu" class="user-menu hidden">
+            <div id="loginLinks">
+                <a href="/login.html" class="menu-item">تسجيل الدخول</a>
+                <a href="/register.html" class="menu-item">إنشاء حساب</a>
+            </div>
+            <div id="userLinks" class="hidden">
+                <span id="userName" class="menu-user-name"></span>
+                <a href="/account.html" class="menu-item">حسابي</a>
+                <a href="/my-orders.html" class="menu-item">طلباتي</a>
+                <a id="adminLink" href="/admin.html" class="menu-item hidden">لوحة التحكم</a>
+                <button onclick="logout()" class="menu-item btn-logout">تسجيل الخروج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>مرحباً بك في TS Store</h2>
+            <p>أفضل متجر للألعاب واكسسواراتها بأسعار منافسة</p>
+            <a href="/products.html" class="btn btn-primary">تسوق الآن</a>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">المنتجات المميزة</h2>
+            <div id="featuredProducts" class="products-grid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">الفئات</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <h3>🖱️ الفئران والوسائط</h3>
+                    <p>ماوس احترافي بدقة عالية</p>
+                </div>
+                <div class="category-card">
+                    <h3>⌨️ لوحات المفاتيح</h3>
+                    <p>لوحات ميكانيكية RGB</p>
+                </div>
+                <div class="category-card">
+                    <h3>🎧 السماعات</h3>
+                    <p>سماعات عالية الجودة</p>
+                </div>
+                <div class="category-card">
+                    <h3>🖥️ الشاشات</h3>
+                    <p>شاشات ألعاب عالية الأداء</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">🚚</div>
+                    <h3>شحن سريع</h3>
+                    <p>توصيل خلال 24 ساعة</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💯</div>
+                    <h3>ضمان الجودة</h3>
+                    <p>منتجات أصلية 100%</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">💳</div>
+                    <h3>طرق دفع آمنة</h3>
+                    <p>حماية كاملة لعمليتك</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">🤝</div>
+                    <h3>دعم العملاء</h3>
+                    <p>متاح 24/7 لمساعدتك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المتجر</h3>
+                    <p>TS Store متخصص في بيع أفضل منتجات الألعاب والاكسسوارات بأسعار تنافسية جداً.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="/">الرئيسية</a></li>
+                        <li><a href="/products.html">المنتجات</a></li>
+                        <li><a href="/">سياسة الخصوصية</a></li>
+                        <li><a href="/">شروط الاستخدام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <p>البريد: info@tsstore.com</p>
+                    <p>الهاتف: +966 50 123 4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TS Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

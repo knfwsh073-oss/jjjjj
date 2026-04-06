@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع - TS Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE</h1>
+            </div>
+            <a href="/cart.html" class="nav-link">← العودة للسلة</a>
+        </div>
+    </header>
+
+    <!-- Checkout Content -->
+    <div class="container checkout-container">
+        <h1>إتمام الطلب</h1>
+
+        <div class="checkout-content">
+            <form id="checkoutForm" onsubmit="completeOrder(event)" class="checkout-form">
+                <!-- Customer Information -->
+                <section class="checkout-section">
+                    <h2>معلومات التوصيل</h2>
+                    
+                    <div class="form-group">
+                        <label for="fullName">الاسم الكامل:</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">رقم الجوال:</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="05xxxxxxxxx">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">العنوان:</label>
+                        <textarea id="address" name="address" required rows="3" placeholder="المدينة - الحي - الشارع"></textarea>
+                    </div>
+                </section>
+
+                <!-- Payment Method -->
+                <section class="checkout-section">
+                    <h2>طريقة الدفع</h2>
+                    
+                    <div id="paymentMethods" class="payment-methods">
+                        <!-- Payment methods loaded by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Order Summary -->
+                <section class="checkout-section">
+                    <h2>ملخص الطلب</h2>
+                    
+                    <div id="orderItems" class="order-items">
+                        <!-- Items loaded by JavaScript -->
+                    </div>
+
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>المجموع:</span>
+                            <span id="orderTotal">$0.00</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="checkoutError" class="form-error hidden"></div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-large">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content success-modal">
+            <h2>✓ تم إنشاء الطلب بنجاح</h2>
+            <p>رقم الطلب: <strong id="orderId"></strong></p>
+            <p>سيتم التواصل معك قريباً على البريد الإلكتروني والجوال</p>
+            <a href="/" class="btn btn-primary">العودة للرئيسية</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 TS Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

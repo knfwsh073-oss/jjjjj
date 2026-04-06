@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حسابي - TS Store</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>TS STORE</h1>
+            </div>
+            <button onclick="logout()" class="btn btn-secondary">تسجيل خروج</button>
+        </div>
+    </header>
+
+    <div class="container account-container">
+        <h1>حسابي</h1>
+
+        <div class="account-content">
+            <div class="account-info">
+                <h2>معلومات الحساب</h2>
+                <div class="info-item">
+                    <span class="label">الاسم:</span>
+                    <span id="accountName" class="value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">البريد الإلكتروني:</span>
+                    <span id="accountEmail" class="value">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">تاريخ التسجيل:</span>
+                    <span id="accountDate" class="value">-</span>
+                </div>
+            </div>
+
+            <div class="account-stats">
+                <h2>إحصائياتك</h2>
+                <div class="stat">
+                    <div class="stat-number" id="totalOrders">0</div>
+                    <div class="stat-label">عدد الطلبات</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="totalSpent">$0</div>
+                    <div class="stat-label">إجمالي الإنفاق</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 TS Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/account.js"></script>
+</body>
+</html>

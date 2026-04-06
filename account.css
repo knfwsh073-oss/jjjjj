@@ -1,0 +1,88 @@
+/* ===== Account Page Styles ===== */
+
+.account-container {
+    padding: 40px 0;
+    min-height: calc(100vh - 200px);
+}
+
+.account-container h1 {
+    color: #ff0000;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+.account-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.account-info,
+.account-stats {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.account-info h2,
+.account-stats h2 {
+    color: #ff0000;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #333;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item .label {
+    color: #aaa;
+    font-weight: bold;
+}
+
+.info-item .value {
+    color: #fff;
+}
+
+/* Stats */
+.account-stats {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.account-stats .stat {
+    text-align: center;
+    padding: 25px;
+    background: #0a0a0a;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 1px solid #333;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0000;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .account-content {
+        grid-template-columns: 1fr;
+    }
+}

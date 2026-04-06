@@ -1,0 +1,129 @@
+{
+  "users": [
+    {
+      "name": "أحمد علي",
+      "email": "ahmed@example.com",
+      "password": "password123",
+      "date": "2025-04-01T10:00:00Z"
+    },
+    {
+      "name": "فاطمة محمد",
+      "email": "fatima@example.com",
+      "password": "password456",
+      "date": "2025-04-02T11:00:00Z"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "ماوس ألعاب Pro",
+      "description": "ماوس ألعاب احترافي بدقة عالية وزر سريع",
+      "price": 45.99,
+      "category": "peripherals",
+      "image": "https://via.placeholder.com/300x300?text=Gaming+Mouse",
+      "stock": 50
+    },
+    {
+      "id": 2,
+      "name": "لوحة مفاتيح ميكانيكية",
+      "description": "لوحة مفاتيح ميكانيكية RGB بمفاتيح Cherry MX",
+      "price": 89.99,
+      "category": "peripherals",
+      "image": "https://via.placeholder.com/300x300?text=Mechanical+Keyboard",
+      "stock": 30
+    },
+    {
+      "id": 3,
+      "name": "سماعات رأس Wireless",
+      "description": "سماعات رأس لاسلكية بصوت عالي الجودة وتقنية النويز كانسلنج",
+      "price": 129.99,
+      "category": "audio",
+      "image": "https://via.placeholder.com/300x300?text=Wireless+Headphones",
+      "stock": 25
+    },
+    {
+      "id": 4,
+      "name": "شاشة ألعاب 144Hz",
+      "description": "شاشة ألعاب 27 إنش بمعدل تحديث 144Hz وقت رد فعل 1ms",
+      "price": 299.99,
+      "category": "displays",
+      "image": "https://via.placeholder.com/300x300?text=Gaming+Monitor",
+      "stock": 15
+    },
+    {
+      "id": 5,
+      "name": "PackPad ألعاب",
+      "description": "جهاز تحكم ألعاب احترافي بثقل موزون",
+      "price": 59.99,
+      "category": "peripherals",
+      "image": "https://via.placeholder.com/300x300?text=Game+Controller",
+      "stock": 40
+    },
+    {
+      "id": 6,
+      "name": "ماوس باد كبير",
+      "description": "لوحة ماوس كبيرة من السيليكون برسومات ألعاب",
+      "price": 24.99,
+      "category": "peripherals",
+      "image": "https://via.placeholder.com/300x300?text=Mouse+Pad",
+      "stock": 100
+    }
+  ],
+  "orders": [
+    {
+      "id": "TS-1ABCD2025",
+      "email": "ahmed@example.com",
+      "name": "أحمد علي",
+      "phone": "0501234567",
+      "address": "الرياض - حي العليا",
+      "items": [
+        {
+          "id": 1,
+          "name": "ماوس ألعاب Pro",
+          "price": 45.99,
+          "quantity": 2
+        }
+      ],
+      "total": 91.98,
+      "status": "pending",
+      "paymentMethod": "bank_transfer",
+      "date": "2025-04-01T15:30:00Z"
+    }
+  ],
+  "staff": [
+    {
+      "email": "admin@tsstore.com",
+      "password": "admin123",
+      "perms": ["manage_products", "manage_orders", "manage_users"]
+    }
+  ],
+  "codes": {
+    "WELCOME10": 10,
+    "SPRING20": 20,
+    "GAMING15": 15
+  },
+  "payments": [
+    {
+      "id": 1,
+      "type": "bank_transfer",
+      "name": "تحويل بنكي",
+      "details": "البنك الأهلي - IBAN: SAxxxxxxxxxxxxxxxxx",
+      "active": true
+    },
+    {
+      "id": 2,
+      "type": "cash",
+      "name": "دفع عند الاستلام",
+      "details": "ادفع عند استلام الطلب",
+      "active": true
+    },
+    {
+      "id": 3,
+      "type": "paypal",
+      "name": "PayPal",
+      "details": "tsstore@paypal.com",
+      "active": false
+    }
+  ],
+  "reviews": []
+}
